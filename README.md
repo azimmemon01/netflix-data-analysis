@@ -122,5 +122,3 @@ Some improvements I plan to make in future versions include:
 ## Author
 
 **Memon Azim**
-
-**Memon Azim**
