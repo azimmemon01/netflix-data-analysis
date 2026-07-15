@@ -1,0 +1,125 @@
+=========================================================================================================
+NETFLIX DATASET EXPLORATION & KEY FINDINGS
+=========================================================================================================
+Author: Memon Azim
+Datasets used: titles.csv & credits.csv
+Source of Datasets:kaggle
+License: CC0 (Public Domain)
+
+Note on Data Integrity:
+when i merge both data and when i count such as average imdb score i used df without removing duplicates
+then i realise that it gives wrong answer because instead of 
+1 movie - 1 imdb score 
+it becomes
+many row of same movies with equal to number of person in movie resulting in giving wrong averages
+thats biggest lesson i had learn from by big mistake
+
+-----------------------------------------------------------------------------------------------------------
+1. MOVIES VS. TV SHOWS (OVERALL COMPARISON)
+-----------------------------------------------------------------------------------------------------------
+when i group by type and put imdb score and popularity shows so better perfomance
+* Average IMDb Ratings:
+  - Movies: 6.25 
+  - Shows:  6.98  (Shows are generally better rated)
+
+* Average TMDb Popularity:
+  - Movies: 20.31 
+  - Shows:  26.76 
+>> Pandas Pipeline Used:
+>> df1.groupby("type")["imdb_score"].mean()
+-----------------------------------------------------------------------------------------------------------
+2. HOW RATINGS AND POPULARITY CHANGED OVER TIME
+-----------------------------------------------------------------------------------------------------------
+I split the dataset into three eras (Before 2010, 2011-2019, and Post-2019) to 
+see how user behavior shifted.
+
+Type      IMDb Rating    TMDb Popularity    Timeline
+-----------------------------------------------------------------
+MOVIE     6.69           15.39              Before 2010 
+SHOW      7.34           44.62              Before 2010 
+-----------------------------------------------------------------
+MOVIE     6.18           21.05              After 2010 
+SHOW      6.95           25.35              After 2010 
+-----------------------------------------------------------------
+MOVIE     6.00           40.36              After 2019 
+SHOW      6.71           26.42              After 2019 
+
+* My Observations:
+Average IMDb scores for both movies and shows have steadily dropped over the 
+years. However, look at the popularity of movies after 2019—it almost 
+doubled from 21.05 to 40.36. I read the report, and I think it's a very good first project report.
+
+What I like most is that it doesn't read like "here are 20 Pandas functions." It tells a story.
+
+That said, if your goal is GitHub and LinkedIn, I'd make a few changes to make it sound more professional.
+
+Overall rating
+
+Current: 9.2/10
+
+With small wording improvements, it can easily become 9.8/10.
+
+1. Strongest section ⭐⭐⭐⭐⭐
+
+This:
+
+Note on Data Integrity
+
+is honestly the best part of the report.
+
+I would only rewrite it slightly.
+
+Instead of
+
+when i merge both data...
+
+write
+
+### Data Integrity Note
+
+During the initial analysis, I merged `titles.csv` and `credits.csv` and
+calculated statistics such as average IMDb score directly on the merged data.
+
+Later, I realized this introduced duplicate title records because each title
+appeared once for every credited person.
+
+This changed the unit of analysis:
+
+• Before merge: 1 row = 1 title
+• After merge: 1 row = 1 title-person relationship
+
+As a result, title-level statistics such as counts and averages became biased.
+
+I corrected this by performing title-level analysis on `titles.csv` and using
+the merged dataset only for person-level analysis.One possible explanation is the increased demand,
+for streaming content during the COVID-19 period.
+
+>> Pandas Pipeline Used:
+>>df2020=df1[df1["release_year"]>=2020].groupby("type")[["imdb_score","tmdb_popularity"]].mean()(same for before 2010, after 2010, just changed year and sign accordingly)
+>>df2020["time line"]=["after 2019","after 2019"]
+>>df_time_line=pd.concat([df2010l,df2010g,df2020])
+
+
+-------------------------------------------------------------------------------------------------------------
+MY FAVORITE DISCOVERY: THE PG-13 SUPPLY VS. DEMAND GAP
+-------------------------------------------------------------------------------------------------------------
+While exploring, I wanted to see how content ratings (like R, 
+PG-13, TV-MA) compare in terms of both quantity and performance (how popular they actually get).
+
+what i found:
+Despite having less PG-13 movies in recent years , the popularity of these movies are more than others
+
+above shows data of 2022:
+2022 Catalog Breakdown:
+  - Total Movies Released: 200 
+  - Total TV Shows Released: 171 
+  - Total PG-13 Content: Only 23 titles 
+  - Average Popularity :205.1
+OVERALL data was huge and difficult to list so i list latest from this dataset which is 2022 years
+
+>> Pandas Pipeline Used:
+>>certificate_Df=df1[df1["age_certification"].isin(["R","PG-13","TV-MA"])]
+>>no_of_movies=certificate_Df.pivot_table(index="release_year",columns="age_certification",values="id",aggfunc="count")
+>>popularity_movies=certificate_Df.pivot_table(index="release_year",columns="age_certification",values="tmdb_popularity",aggfunc="mean")
+>>certification_analysis=pd.merge(no_of_movies,popularity_movies,on="release_year")
+>>overall=pd.merge(table_year,certification_analysis,on="release_year")
