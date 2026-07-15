@@ -47,33 +47,7 @@ SHOW      6.71           26.42              After 2019
 * My Observations:
 Average IMDb scores for both movies and shows have steadily dropped over the 
 years. However, look at the popularity of movies after 2019—it almost 
-doubled from 21.05 to 40.36. I read the report, and I think it's a very good first project report.
-
-What I like most is that it doesn't read like "here are 20 Pandas functions." It tells a story.
-
-That said, if your goal is GitHub and LinkedIn, I'd make a few changes to make it sound more professional.
-
-Overall rating
-
-Current: 9.2/10
-
-With small wording improvements, it can easily become 9.8/10.
-
-1. Strongest section ⭐⭐⭐⭐⭐
-
-This:
-
-Note on Data Integrity
-
-is honestly the best part of the report.
-
-I would only rewrite it slightly.
-
-Instead of
-
-when i merge both data...
-
-write
+doubled from 21.05 to 40.36.
 
 ### Data Integrity Note
 
